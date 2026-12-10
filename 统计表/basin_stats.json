@@ -1,0 +1,20 @@
+{
+ "area_km2": 1711.07,
+ "n_cells": 1901191,
+ "elev_mean": 3485.3,
+ "elev_min": 2182.7,
+ "elev_max": 5096.7,
+ "elev_std": 443.1,
+ "slope_mean": 28.33,
+ "slope_max": 70.87,
+ "main_stem_km": 71.3,
+ "stream_cells": 31002,
+ "stream_len_km": 1089.01,
+ "max_order": 6,
+ "outlet_lon": 85.78341,
+ "outlet_lat": 43.45052,
+ "source_lon": 86.26592,
+ "source_lat": 43.13236,
+ "outlet_elev": 2200.5,
+ "cell_km2": 0.0009
+}

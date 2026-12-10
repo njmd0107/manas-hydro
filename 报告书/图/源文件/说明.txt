@@ -1,0 +1,24 @@
+可编辑源文件说明
+================
+
+一、示意图（黑白矢量）
+  图1-1_技术路线 / 图3-3_雨量站安装示意 / 图3-4_水位站安装示意
+  图4-1_系统总体架构 / 图5-1_采集通信链路 / 图5-2_通信网络拓扑 / 图6-1_数据库ER图
+  · 每张都有 .png 与 .svg，SVG 可用 Inkscape / Illustrator / Word 打开编辑（文字为真文本）
+  · 生成脚本：
+      make_report_figs.py   → 架构图、链路图、E-R 图
+      make_report_figs2.py  → 技术路线、拓扑、两张安装示意图
+
+二、QGIS 地图（彩色）
+  图2-1_站点分布图_DEM晕渲 / 图2-2_站点分布图_DEM高程分级
+  · 出图分两步：
+      render_map_base.py  → 从 manas_hydro.qgz 渲染地图主体（不含装饰）
+      compose_maps.py     → 合成标题/图例/比例尺/指北针，输出 PNG+SVG
+  · 地图本身可编辑：用 QGIS 打开 manas_hydro.qgz（本目录附副本），
+    图层、符号、标注、分幅都可改。
+  · 若要改图例文字或条目，直接改 compose_maps.py 里的 STATION 列表与文字。
+
+三、重新出图命令（在本目录下）
+  python3 make_report_figs.py && python3 make_report_figs2.py
+  /Applications/QGIS.app/Contents/MacOS/python3.12 render_map_base.py
+  /Applications/QGIS.app/Contents/MacOS/python3.12 compose_maps.py

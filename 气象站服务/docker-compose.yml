@@ -1,0 +1,22 @@
+name: manas-weather
+
+services:
+  weather:
+    build: .
+    image: manas-weather:2.0
+    container_name: manas-weather
+    ports:
+      - "8000:8000"
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+      - SITE_NAME=${SITE_NAME:-玛纳斯河流域水文自动测报系统}
+      - DB_PATH=/app/data/hydro.db
+      - MQTT_HOST=${MQTT_HOST:-}
+      - MQTT_PORT=${MQTT_PORT:-1883}
+      - MQTT_USER_RAIN=${MQTT_USER_RAIN:-}
+      - MQTT_PWD_RAIN=${MQTT_PWD_RAIN:-}
+      - MQTT_USER_RUNOFF=${MQTT_USER_RUNOFF:-}
+      - MQTT_PWD_RUNOFF=${MQTT_PWD_RUNOFF:-}
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

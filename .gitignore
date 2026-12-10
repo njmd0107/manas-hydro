@@ -1,0 +1,18 @@
+# 大体积原始数据与可再生成的中间成果（体积大，不进仓库）
+原始数据/
+raster/
+work/
+
+# 运行期数据与密钥
+气象站服务/.env
+气象站服务/data/*.db
+气象站服务/data/*.db-wal
+气象站服务/data/*.db-shm
+
+# 系统与缓存
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+.tmp/
+报告书/图/_tmp/

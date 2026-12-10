@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="766.84pt" height="478.84pt" viewBox="0 0 766.84 478.84" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-01T23:41:36.853684</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M -0 478.84 
+L 766.84 478.84 
+L 766.84 0 
+L -0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 183.736046 161.923161 
+Q 200.708294 149.366928 216.781737 137.475639 
+" clip-path="url(#p7e729e50a4)" style="fill: none; stroke: #8c8c8c; stroke-linecap: round"/>
+    <path d="M 212.376589 138.246786 
+L 216.781737 137.475639 
+L 214.755565 141.462446 
+z
+" clip-path="url(#p7e729e50a4)" style="fill: #8c8c8c; stroke: #8c8c8c; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 292.838584 137.624683 
+Q 292.838584 202.753156 292.838584 266.763595 
+" clip-path="url(#p7e729e50a4)" style="fill: none; stroke: #8c8c8c; stroke-linecap: round"/>
+    <path d="M 294.838584 262.763595 
+L 292.838584 266.763595 
+L 290.838584 262.763595 
+z
+" clip-path="url(#p7e729e50a4)" style="fill: #8c8c8c; stroke: #8c8c8c; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 372.003131 81.20805 
+Q 386.776875 81.20805 400.432584 81.20805 
+" clip-path="url(#p7e729e50a4)" style="fill: none; stroke: #8c8c8c; stroke-linecap: round"/>
+    <path d="M 396.432584 79.20805 
+L 400.432584 81.20805 
+L 396.432584 83.20805 
+z
+" clip-path="url(#p7e729e50a4)" style="fill: #8c8c8c; stroke: #8c8c8c; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 104.966018 282.891321 
+L 104.966018 407.686541 
+L 480.71115 407.686541 
+L 480.71115 395.266164 
+" clip-path="url(#p7e729e50a4)" style="fill: none; stroke: #8c8c8c; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 480.71115 405.688243 
+Q 480.71115 401.478445 480.71115 398.386682 
+" clip-path="url(#p7e729e50a4)" style="fill: none; stroke: #8c8c8c; stroke-linecap: round"/>
+    <path d="M 478.71115 402.386682 
+L 480.71115 398.386682 
+L 482.71115 402.386682 
+z
+" clip-path="url(#p7e729e50a4)" style="fill: #8c8c8c; stroke: #8c8c8c; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 559.480501 139.482376 
+Q 574.645976 150.70194 588.912645 161.25656 
+" clip-path="url(#p7e729e50a4)" style="fill: none; stroke: #8c8c8c; stroke-linecap: round"/>
+    <path d="M 586.886473 157.269753 
+L 588.912645 161.25656 
+L 584.507497 160.485414 
+z
+" clip-path="url(#p7e729e50a4)" style="fill: #8c8c8c; stroke: #8c8c8c; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 668.583717 296.860347 
+Q 668.583717 290.876788 668.583717 286.011263 
+" clip-path="url(#p7e729e50a4)" style="fill: none; stroke: #8c8c8c; stroke-linecap: round"/>
+    <path d="M 666.583717 290.011263 
+L 668.583717 286.011263 
+L 670.583717 290.011263 
+z
+" clip-path="url(#p7e729e50a4)" style="fill: #8c8c8c; stroke: #8c8c8c; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 44.578407 443.173333 
+L 722.261593 443.173333 
+" clip-path="url(#p7e729e50a4)" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 27.804071 282.891321 
+L 182.127965 282.891321 
+L 182.127965 157.504654 
+L 27.804071 157.504654 
+z
+" clip-path="url(#p7e729e50a4)" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 591.42177 407.686541 
+L 745.745664 407.686541 
+L 745.745664 298.860377 
+L 591.42177 298.860377 
+z
+" clip-path="url(#p7e729e50a4)" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 215.676637 135.621132 
+L 370.000531 135.621132 
+L 370.000531 26.794969 
+L 215.676637 26.794969 
+z
+" clip-path="url(#p7e729e50a4)" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 215.676637 395.266164 
+L 370.000531 395.266164 
+L 370.000531 269.879497 
+L 215.676637 269.879497 
+z
+" clip-path="url(#p7e729e50a4)" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 403.549204 143.901384 
+L 557.873097 143.901384 
+L 557.873097 18.514717 
+L 403.549204 18.514717 
+z
+" clip-path="url(#p7e729e50a4)" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 403.549204 395.266164 
+L 557.873097 395.266164 
+L 557.873097 269.879497 
+L 403.549204 269.879497 
+z
+" clip-path="url(#p7e729e50a4)" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 591.42177 282.891321 
+L 745.745664 282.891321 
+L 745.745664 157.504654 
+L 591.42177 157.504654 
+z
+" clip-path="url(#p7e729e50a4)" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 8.6px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: start" x="44.578407" y="458.098264" transform="rotate(-0 44.578407 458.098264)">PK：主键　　FK：外键　　1 : N：一对多</text>
+   </g>
+   <g id="line2d_3">
+    <path d="M 27.804071 176.430943 
+L 182.127965 176.430943 
+" clip-path="url(#p7e729e50a4)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 591.42177 317.786667 
+L 745.745664 317.786667 
+" clip-path="url(#p7e729e50a4)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 215.676637 45.721258 
+L 370.000531 45.721258 
+" clip-path="url(#p7e729e50a4)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 215.676637 288.805786 
+L 370.000531 288.805786 
+" clip-path="url(#p7e729e50a4)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 403.549204 37.441006 
+L 557.873097 37.441006 
+" clip-path="url(#p7e729e50a4)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 403.549204 288.805786 
+L 557.873097 288.805786 
+" clip-path="url(#p7e729e50a4)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 591.42177 176.430943 
+L 745.745664 176.430943 
+" clip-path="url(#p7e729e50a4)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="104.966018" y="170.279799" transform="rotate(-0 104.966018 170.279799)">测站 station</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="104.966018" y="188.738088" transform="rotate(-0 104.966018 188.738088)">站码 PK</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="104.966018" y="205.298591" transform="rotate(-0 104.966018 205.298591)">站名</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="104.966018" y="221.859094" transform="rotate(-0 104.966018 221.859094)">类型</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="104.966018" y="238.419597" transform="rotate(-0 104.966018 238.419597)">经纬度</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="104.966018" y="254.980101" transform="rotate(-0 104.966018 254.980101)">高程</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="104.966018" y="271.540604" transform="rotate(-0 104.966018 271.540604)">通信方式</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="668.583717" y="311.635522" transform="rotate(-0 668.583717 311.635522)">阈值 threshold</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="668.583717" y="330.093811" transform="rotate(-0 668.583717 330.093811)">要素 PK</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="668.583717" y="346.654314" transform="rotate(-0 668.583717 346.654314)">蓝色</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="668.583717" y="363.214818" transform="rotate(-0 668.583717 363.214818)">黄色</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="668.583717" y="379.775321" transform="rotate(-0 668.583717 379.775321)">橙色</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="668.583717" y="396.335824" transform="rotate(-0 668.583717 396.335824)">红色</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="292.838584" y="39.570113" transform="rotate(-0 292.838584 39.570113)">设备 device</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="292.838584" y="58.028403" transform="rotate(-0 292.838584 58.028403)">设备编号 PK</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="292.838584" y="74.588906" transform="rotate(-0 292.838584 74.588906)">所属站码 FK</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="292.838584" y="91.149409" transform="rotate(-0 292.838584 91.149409)">型号</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="292.838584" y="107.709912" transform="rotate(-0 292.838584 107.709912)">安装日期</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="292.838584" y="124.270415" transform="rotate(-0 292.838584 124.270415)">状态</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="292.838584" y="282.654642" transform="rotate(-0 292.838584 282.654642)">传感器 sensor</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="292.838584" y="301.112931" transform="rotate(-0 292.838584 301.112931)">传感器编号 PK</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="292.838584" y="317.673434" transform="rotate(-0 292.838584 317.673434)">设备编号 FK</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="292.838584" y="334.233937" transform="rotate(-0 292.838584 334.233937)">要素类型</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="292.838584" y="350.79444" transform="rotate(-0 292.838584 350.79444)">量程</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="292.838584" y="367.354943" transform="rotate(-0 292.838584 367.354943)">精度</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="292.838584" y="383.915447" transform="rotate(-0 292.838584 383.915447)">率定系数</text>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="480.71115" y="31.289862" transform="rotate(-0 480.71115 31.289862)">原始观测 obs</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="480.71115" y="49.748151" transform="rotate(-0 480.71115 49.748151)">编号 PK</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="480.71115" y="66.308654" transform="rotate(-0 480.71115 66.308654)">站码 FK</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="480.71115" y="82.869157" transform="rotate(-0 480.71115 82.869157)">时间</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="480.71115" y="99.42966" transform="rotate(-0 480.71115 99.42966)">要素</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="480.71115" y="115.990164" transform="rotate(-0 480.71115 115.990164)">数值</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="480.71115" y="132.550667" transform="rotate(-0 480.71115 132.550667)">质量标志</text>
+   </g>
+   <g id="text_35">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="480.71115" y="282.387985" transform="rotate(-0 480.71115 282.387985)">水质指标 wq</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="480.71115" y="301.112931" transform="rotate(-0 480.71115 301.112931)">编号 PK</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="480.71115" y="317.673434" transform="rotate(-0 480.71115 317.673434)">站码 FK</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="480.71115" y="334.233937" transform="rotate(-0 480.71115 334.233937)">时间</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="480.71115" y="350.565464" transform="rotate(-0 480.71115 350.565464)">pH</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="480.71115" y="367.354943" transform="rotate(-0 480.71115 367.354943)">溶解氧</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="480.71115" y="383.915447" transform="rotate(-0 480.71115 383.915447)">氨氮</text>
+   </g>
+   <g id="text_42">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="668.583717" y="170.279799" transform="rotate(-0 668.583717 170.279799)">告警 alarm</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="668.583717" y="188.738088" transform="rotate(-0 668.583717 188.738088)">编号 PK</text>
+   </g>
+   <g id="text_44">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="668.583717" y="205.298591" transform="rotate(-0 668.583717 205.298591)">站码 FK</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="668.583717" y="221.859094" transform="rotate(-0 668.583717 221.859094)">要素</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="668.583717" y="238.419597" transform="rotate(-0 668.583717 238.419597)">级别</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="668.583717" y="254.980101" transform="rotate(-0 668.583717 254.980101)">阈值</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 7.9px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="668.583717" y="271.540604" transform="rotate(-0 668.583717 271.540604)">时间</text>
+   </g>
+   <g id="text_49">
+    <g id="patch_15">
+     <path d="M 192.508219 154.166983 
+L 208.908219 154.166983 
+Q 209.708219 154.166983 209.708219 153.366983 
+L 209.708219 145.366983 
+Q 209.708219 144.566983 208.908219 144.566983 
+L 192.508219 144.566983 
+Q 191.708219 144.566983 191.708219 145.366983 
+L 191.708219 153.366983 
+Q 191.708219 154.166983 192.508219 154.166983 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="200.708219" y="152.246983" transform="rotate(-0 200.708219 152.246983)">1 : N</text>
+   </g>
+   <g id="text_50">
+    <g id="patch_16">
+     <path d="M 300.628462 169.957972 
+L 303.835962 169.957972 
+Q 304.635962 169.957972 304.635962 169.157972 
+L 304.635962 161.157972 
+Q 304.635962 160.357972 303.835962 160.357972 
+L 300.628462 160.357972 
+Q 299.828462 160.357972 299.828462 161.157972 
+L 299.828462 169.157972 
+Q 299.828462 169.957972 300.628462 169.957972 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="302.232212" y="168.037972" transform="rotate(-0 302.232212 168.037972)">1</text>
+   </g>
+   <g id="text_51">
+    <g id="patch_17">
+     <path d="M 299.355962 245.142657 
+L 305.108462 245.142657 
+Q 305.908462 245.142657 305.908462 244.342657 
+L 305.908462 236.342657 
+Q 305.908462 235.542657 305.108462 235.542657 
+L 299.355962 235.542657 
+Q 298.555962 235.542657 298.555962 236.342657 
+L 298.555962 244.342657 
+Q 298.555962 245.142657 299.355962 245.142657 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="302.232212" y="243.222657" transform="rotate(-0 302.232212 243.222657)">N</text>
+   </g>
+   <g id="text_52">
+    <g id="patch_18">
+     <path d="M 378.574867 86.00805 
+L 394.974867 86.00805 
+Q 395.774867 86.00805 395.774867 85.20805 
+L 395.774867 77.20805 
+Q 395.774867 76.40805 394.974867 76.40805 
+L 378.574867 76.40805 
+Q 377.774867 76.40805 377.774867 77.20805 
+L 377.774867 85.20805 
+Q 377.774867 86.00805 378.574867 86.00805 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="386.774867" y="84.08805" transform="rotate(-0 386.774867 84.08805)">1 : N</text>
+   </g>
+   <g id="text_53">
+    <g id="patch_19">
+     <path d="M 103.322174 297.274465 
+L 106.609861 297.274465 
+Q 107.429861 297.274465 107.429861 296.454465 
+L 107.429861 288.254465 
+Q 107.429861 287.434465 106.609861 287.434465 
+L 103.322174 287.434465 
+Q 102.502174 287.434465 102.502174 288.254465 
+L 102.502174 296.454465 
+Q 102.502174 297.274465 103.322174 297.274465 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8.2px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="104.966018" y="295.306465" transform="rotate(-0 104.966018 295.306465)">1</text>
+   </g>
+   <g id="text_54">
+    <g id="patch_20">
+     <path d="M 477.762994 409.649308 
+L 483.659307 409.649308 
+Q 484.479307 409.649308 484.479307 408.829308 
+L 484.479307 400.629308 
+Q 484.479307 399.809308 483.659307 399.809308 
+L 477.762994 399.809308 
+Q 476.942994 399.809308 476.942994 400.629308 
+L 476.942994 408.829308 
+Q 476.942994 409.649308 477.762994 409.649308 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8.2px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="480.71115" y="407.681308" transform="rotate(-0 480.71115 407.681308)">N</text>
+   </g>
+   <g id="text_55">
+    <g id="patch_21">
+     <path d="M 558.647434 138.079623 
+L 590.647434 138.079623 
+Q 591.767434 138.079623 591.767434 136.959623 
+L 591.767434 128.959623 
+Q 591.767434 127.839623 590.647434 127.839623 
+L 558.647434 127.839623 
+Q 557.527434 127.839623 557.527434 128.959623 
+L 557.527434 136.959623 
+Q 557.527434 138.079623 558.647434 138.079623 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="574.647434" y="135.839623" transform="rotate(-0 574.647434 135.839623)">超限产生</text>
+   </g>
+   <g id="text_56">
+    <g id="patch_22">
+     <path d="M 689.487257 295.995849 
+L 721.487257 295.995849 
+Q 722.607257 295.995849 722.607257 294.875849 
+L 722.607257 286.875849 
+Q 722.607257 285.755849 721.487257 285.755849 
+L 689.487257 285.755849 
+Q 688.367257 285.755849 688.367257 286.875849 
+L 688.367257 294.875849 
+Q 688.367257 295.995849 689.487257 295.995849 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="705.487257" y="293.755849" transform="rotate(-0 705.487257 293.755849)">判定依据</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p7e729e50a4">
+   <rect x="4.32" y="4.32" width="758.2" height="470.2"/>
+  </clipPath>
+ </defs>
+</svg>

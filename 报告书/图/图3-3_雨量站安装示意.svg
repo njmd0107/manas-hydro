@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="593.04pt" height="362.64pt" viewBox="0 0 593.04 362.64" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-01T23:40:43.128805</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 362.64 
+L 593.04 362.64 
+L 593.04 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 18.573659 333.54 
+L 574.466341 333.54 
+L 574.466341 303.804 
+L 18.573659 303.804 
+z
+" clip-path="url(#pe85dae8a8c)" style="fill: url(#hb346980ac0)"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 239.505366 303.804 
+L 248.057561 303.804 
+L 248.057561 84.324 
+L 239.505366 84.324 
+z
+" clip-path="url(#pe85dae8a8c)" style="fill: #f2f2f2; stroke: #000000; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 171.800488 142.38 
+L 219.550244 142.38 
+L 212.423415 172.824 
+L 178.927317 172.824 
+z
+" clip-path="url(#pe85dae8a8c)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 178.927317 142.38 
+L 212.423415 142.38 
+L 212.423415 126.804 
+L 178.927317 126.804 
+z
+" clip-path="url(#pe85dae8a8c)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 262.31122 137.424 
+L 349.97122 109.104 
+L 349.97122 131.76 
+L 262.31122 160.08 
+z
+" clip-path="url(#pe85dae8a8c)" style="fill: #f2f2f2; stroke: #000000; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 221.688293 283.98 
+L 268.012683 283.98 
+L 268.012683 247.164 
+L 221.688293 247.164 
+z
+" clip-path="url(#pe85dae8a8c)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 280.840976 291.06 
+L 325.027317 291.06 
+L 325.027317 259.908 
+L 280.840976 259.908 
+z
+" clip-path="url(#pe85dae8a8c)" style="fill: #f2f2f2; stroke: #000000; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 314.337073 81.492 
+C 317.361165 81.492 320.261804 80.969805 322.40016 80.040421 
+C 324.538516 79.111038 325.74 77.850347 325.74 76.536 
+C 325.74 75.221653 324.538516 73.960962 322.40016 73.031579 
+C 320.261804 72.102195 317.361165 71.58 314.337073 71.58 
+C 311.312982 71.58 308.412342 72.102195 306.273986 73.031579 
+C 304.135631 73.960962 302.934146 75.221653 302.934146 76.536 
+C 302.934146 77.850347 304.135631 79.111038 306.273986 80.040421 
+C 308.412342 80.969805 311.312982 81.492 314.337073 81.492 
+z
+" clip-path="url(#pe85dae8a8c)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 18.573659 303.804 
+L 574.466341 303.804 
+" clip-path="url(#pe85dae8a8c)" style="fill: none; stroke: #000000; stroke-width: 1.1; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 243.781463 84.324 
+L 243.781463 53.88 
+" clip-path="url(#pe85dae8a8c)" style="fill: none; stroke: #000000; stroke-width: 1.3; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 235.229268 55.296 
+L 243.781463 45.384 
+L 252.333659 55.296 
+" clip-path="url(#pe85dae8a8c)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 314.337073 121.14 
+L 314.337073 82.2 
+" clip-path="url(#pe85dae8a8c)" style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #000000; stroke-width: 0.8"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 7.6px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="195.319024" y="161.4" transform="rotate(-0 195.319024 161.4)">雨量计</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 7.4px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="309.348293" y="137.256" transform="rotate(-0 309.348293 137.256)">太阳能板</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 7.6px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="244.494146" y="268.308" transform="rotate(-0 244.494146 268.308)">RTU</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 7.2px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: middle" x="302.934146" y="278.076" transform="rotate(-0 302.934146 278.076)">蓄电池</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 374.513805 65.33214 
+Q 345.407939 70.751145 316.302073 76.170151 
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 7.6px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: start" x="378.478537" y="64.5" transform="rotate(-0 378.478537 64.5)">北斗天线</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 212.851786 48.278039 
+Q 227.31798 48.911303 241.784173 49.544568 
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 7.6px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: start" x="186.054146" y="50.34" transform="rotate(-0 186.054146 50.34)">避雷针</text>
+   </g>
+   <g id="patch_12">
+    <path d="M 198.533844 314.102213 
+Q 220.519554 311.546696 242.505264 308.991179 
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 7.4px; font-family: 'PingFang SC', 'Arial Unicode MS', 'SimHei', 'STHeiti', 'Heiti SC', sans-serif; text-anchor: start" x="157.546829" y="319.38" transform="rotate(-0 157.546829 319.38)">混凝土基础</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pe85dae8a8c">
+   <rect x="4.32" y="4.32" width="584.4" height="354"/>
+  </clipPath>
+ </defs>
+ <defs>
+  <pattern id="hb346980ac0" patternUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+   <rect x="0" y="0" width="73" height="73" fill="#d9d9d9"/>
+   <path d="M -36 36 
+L 36 -36 
+M -32 40 
+L 40 -32 
+M -28 44 
+L 44 -28 
+M -24 48 
+L 48 -24 
+M -20 52 
+L 52 -20 
+M -16 56 
+L 56 -16 
+M -12 60 
+L 60 -12 
+M -8 64 
+L 64 -8 
+M -4 68 
+L 68 -4 
+M 0 72 
+L 72 0 
+M 4 76 
+L 76 4 
+M 8 80 
+L 80 8 
+M 12 84 
+L 84 12 
+M 16 88 
+L 88 16 
+M 20 92 
+L 92 20 
+M 24 96 
+L 96 24 
+M 28 100 
+L 100 28 
+M 32 104 
+L 104 32 
+M 36 108 
+L 108 36 
+" style="fill: #000000; stroke: #000000; stroke-width: 1.0; stroke-linecap: butt; stroke-linejoin: miter"/>
+  </pattern>
+ </defs>
+</svg>
