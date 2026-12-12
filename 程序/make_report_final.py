@@ -6,6 +6,7 @@ from docx import Document
 from docx.shared import Pt, Cm, RGBColor
 from docx.enum.text import (WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT,
                             WD_TAB_LEADER)
+from docx.enum.section import WD_SECTION
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
@@ -224,14 +225,14 @@ _r._r.append(_f1); _r._r.append(_it); _r._r.append(_f2)
 font(_r, SONG, TIMES, 10.5)
 
 # ---------------- 封面
-for _ in range(4):
+for _ in range(3):
     doc.add_paragraph()
 p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 font(p.add_run("水文自动测报系统课程设计"), HEI, TIMES, 32, bold=True)
 p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 p.paragraph_format.space_before = Pt(10)
 font(p.add_run("设 计 报 告 书"), HEI, TIMES, 24, bold=True)
-for _ in range(8):
+for _ in range(4):
     doc.add_paragraph()
 
 def cover_row(label, value, merge=False):
@@ -268,11 +269,35 @@ if _layout is not None:
     _layout.addprevious(borders)
 else:
     tblPr.append(borders)
-for _ in range(5):
+for _ in range(3):
     doc.add_paragraph()
 p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 font(p.add_run("2026 年 12 月"), SONG, TIMES, 14)
-pagebreak(doc)
+
+# 封面单独一节（不显示页码），摘要起另起一节并从 1 开始编号
+_new_sec = doc.add_section(WD_SECTION.NEW_PAGE)
+_new_sec.page_width, _new_sec.page_height = Cm(21.0), Cm(29.7)
+_new_sec.top_margin = _new_sec.bottom_margin = Cm(2.5)
+_new_sec.left_margin, _new_sec.right_margin = Cm(2.8), Cm(2.4)
+_pgnum = OxmlElement("w:pgNumType")
+_pgnum.set(qn("w:start"), "1")
+_new_sec._sectPr.append(_pgnum)
+
+# 封面页脚清空（无页码）
+for _p in sec.footer.paragraphs:
+    for _r in list(_p.runs):
+        _r._r.getparent().remove(_r._r)
+
+# 摘要节页脚放页码
+_new_sec.footer.is_linked_to_previous = False
+_fp2 = _new_sec.footer.paragraphs[0]
+_fp2.alignment = WD_ALIGN_PARAGRAPH.CENTER
+_r2 = _fp2.add_run()
+_g1 = OxmlElement("w:fldChar"); _g1.set(qn("w:fldCharType"), "begin")
+_gt = OxmlElement("w:instrText"); _gt.set(qn("xml:space"), "preserve"); _gt.text = "PAGE"
+_g2 = OxmlElement("w:fldChar"); _g2.set(qn("w:fldCharType"), "end")
+_r2._r.append(_g1); _r2._r.append(_gt); _r2._r.append(_g2)
+font(_r2, SONG, TIMES, 10.5)
 
 # ---------------- 摘要
 heading(doc, "摘　要", 1)

@@ -67,5 +67,9 @@ def it(n):
         if c: it(c)
         n = rf(d, "Next")
 it(rf(gd(rf(cd, "Outlines")), "First"))
+# 页码以"摘要"所在物理页为第 1 页，封面不计入
+base = out.get("摘　要") or 1
+off = base - 1
+out = {k: (v - off if v else v) for k, v in out.items()}
 json.dump(out, open("toc_pages.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print(f"提取 {len(out)} 条，共 {len(order)} 页")
+print(f"提取 {len(out)} 条，共 {len(order)} 页，页码偏移 {off}（封面不计）")
