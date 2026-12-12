@@ -24,6 +24,10 @@ ELEMENTS = {
     "do": dict(unit="mg/L", lo=0, hi=20, maxjump=6, label="溶解氧"),
     "cod": dict(unit="mg/L", lo=0, hi=20, maxjump=6, label="高锰酸盐指数"),
     "nh3n": dict(unit="mg/L", lo=0, hi=5, maxjump=2, label="氨氮"),
+    "velocity": dict(unit="m/s", lo=0, hi=8, maxjump=3, label="流速"),
+    "rain_int": dict(unit="mm/h", lo=0, hi=80, maxjump=40, label="降雨强度"),
+    "radiation": dict(unit="W/m²", lo=0, hi=1300, maxjump=400, label="太阳辐射"),
+    "evap": dict(unit="mm/d", lo=0, hi=15, maxjump=3, label="蒸发量"),
 }
 
 # 报警阈值（蓝/黄/橙/红）
@@ -135,11 +139,12 @@ def seed(csv_path, days=1):
         did = f"RTU-{code}"
         con.execute("INSERT OR REPLACE INTO device VALUES(?,?,?,?,?)",
                     (did, code, "HD-RTU100", "2026-11-20", "正常"))
-        els = {"雨量站": [("rain", "0.2 mm")],
-               "支流流量站": [("stage", "±3 mm"), ("flow", "±5%")],
-               "干流控制站": [("stage", "±3 mm"), ("flow", "±5%")],
+        els = {"雨量站": [("rain", "0.2 mm"), ("rain_int", "±5%")],
+               "支流流量站": [("stage", "±3 mm"), ("flow", "±5%"), ("velocity", "±2%")],
+               "干流控制站": [("stage", "±3 mm"), ("flow", "±5%"), ("velocity", "±2%")],
                "气象站": [("temp", "±0.2 ℃"), ("humidity", "±3%"), ("wind", "±0.3 m/s"),
                           ("pressure", "±0.3 hPa"), ("visibility", "±10%"),
+                          ("radiation", "±5%"), ("evap", "±0.1 mm"),
                           ("rain", "0.2 mm")],
                "水位站": [("stage", "±3 mm"), ("wtemp", "±0.2 ℃")],
                "水质站": [("ph", "±0.1"), ("do", "±0.2 mg/L"),
@@ -642,6 +647,62 @@ def series(code, element, hours=24):
         "ORDER BY ts", (code, element, since))]
     con.close()
     return rows
+
+
+def init_demo_alarms():
+    """首次运行时补一批近 7 天的演示告警，供统计页展示（origin='演示'）"""
+    con = connect()
+    n = con.execute("SELECT COUNT(*) FROM alarm").fetchone()[0]
+    if n >= 5:
+        con.close()
+        return 0
+    import random
+    sts = [dict(r) for r in con.execute(
+        "SELECT code, name, type FROM station WHERE type IN "
+        "('支流流量站','干流控制站','水位站','雨量站')")]
+    th = {r["element"]: dict(r) for r in con.execute("SELECT * FROM threshold")}
+    add = 0
+    for i in range(16):
+        st = random.choice(sts)
+        el = "rain" if st["type"] == "雨量站" else "stage"
+        t = th.get(el)
+        if not t:
+            continue
+        lv, key = random.choice([("蓝", "blue"), ("黄", "yellow"), ("橙", "orange"), ("红", "red")])
+        val = round((t[key] or 1) * random.uniform(1.01, 1.25), 2)
+        ts = (datetime.now() - timedelta(days=random.randint(0, 6),
+                                        hours=random.randint(0, 20))).strftime("%Y-%m-%d %H:%M")
+        cleared = None
+        if random.random() < 0.65:
+            cleared = (datetime.strptime(ts, "%Y-%m-%d %H:%M")
+                       + timedelta(hours=random.randint(1, 6))).strftime("%Y-%m-%d %H:%M")
+        con.execute("INSERT INTO alarm(station_code,element,level,value,threshold,ts,"
+                    "cleared_ts,origin) VALUES(?,?,?,?,?,?,?,?)",
+                    (st["code"], el, lv, val, t[key], ts, cleared, "演示"))
+        add += 1
+    con.commit()
+    con.close()
+    return add
+
+
+def alarm_stats(days=7):
+    """告警统计：按级别、按站点、按日"""
+    con = connect()
+    since = (datetime.now() - timedelta(days=days)).strftime("%Y-%m-%d %H:%M")
+    by_level = con.execute(
+        "SELECT level, COUNT(*) FROM alarm WHERE ts>=? GROUP BY level", (since,)).fetchall()
+    by_station = con.execute(
+        "SELECT a.station_code, s.name, COUNT(*) c FROM alarm a "
+        "LEFT JOIN station s ON s.code=a.station_code "
+        "WHERE a.ts>=? GROUP BY a.station_code ORDER BY c DESC LIMIT 10", (since,)).fetchall()
+    by_day = con.execute(
+        "SELECT substr(ts,1,10) d, COUNT(*) FROM alarm WHERE ts>=? GROUP BY d ORDER BY d",
+        (since,)).fetchall()
+    total = con.execute("SELECT COUNT(*) FROM alarm WHERE ts>=?", (since,)).fetchone()[0]
+    active = con.execute("SELECT COUNT(*) FROM alarm WHERE cleared_ts IS NULL").fetchone()[0]
+    con.close()
+    return {"total": total, "active": active,
+            "by_level": dict(by_level), "by_station": by_station, "by_day": by_day, "days": days}
 
 
 def alerts(active_only=False, limit=200):

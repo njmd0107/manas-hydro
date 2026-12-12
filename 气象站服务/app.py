@@ -366,6 +366,21 @@ select:focus,input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,2
   .cards-col .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 }
 .chart{width:100%;height:auto;max-height:400px;display:block;overflow:visible}
+.split-stat{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-bottom:16px}
+.split-stat .panel{margin-bottom:0}
+.lvlbox{margin-top:6px}
+.lvrow{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:12.5px}
+.lvtag{width:34px;color:#c7d5e8;font-size:12px}
+.lvbar{flex:1;height:8px;border-radius:5px;background:rgba(56,189,248,.1);overflow:hidden}
+.lvbar i{display:block;height:100%;border-radius:5px;transition:.4s}
+.lvrow b{width:28px;text-align:right;font-family:var(--mono);color:#e8f2ff}
+.daybox{display:flex;gap:10px;align-items:flex-end;height:90px;padding-top:8px}
+.daybar{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;font-size:11px;
+  color:var(--dim2)}
+.daybar i{display:block;width:100%;max-width:26px;border-radius:4px 4px 0 0;
+  background:linear-gradient(180deg,#38bdf8,rgba(56,189,248,.25))}
+.daybar b{font-family:var(--mono);color:#bfe4ff}
+@media(max-width:1180px){.split-stat{grid-template-columns:1fr}}
 .qform{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .qform input[type=text],.qform select{min-width:150px;padding:9px 11px;font-size:13px}
 .qform button{padding:9px 18px}
@@ -1404,7 +1419,8 @@ def view_station(user, code):
 
     # 每个要素单独一张图，各有自己的纵轴（避免量级差异导致曲线被压平）
     PLAN = {
-        "雨量站": [("rain", "雨量", "mm", "#38bdf8", True, "bar")],
+        "雨量站": [("rain", "雨量", "mm", "#38bdf8", True, "bar"),
+                   ("rain_int", "降雨强度", "mm/h", "#a78bfa", True, "line")],
         "水位站": [("stage", "水位", "m", "#38bdf8", True, "line"),
                    ("wtemp", "水温", "℃", "#f97316", False, "line")],
         "水质站": [("ph", "pH", "", "#22c55e", False, "line"),
@@ -1412,14 +1428,18 @@ def view_station(user, code):
                    ("cod", "高锰酸盐指数", "mg/L", "#f59e0b", True, "line"),
                    ("nh3n", "氨氮", "mg/L", "#a78bfa", True, "line")],
         "支流流量站": [("stage", "水位", "m", "#38bdf8", False, "line"),
-                   ("flow", "流量", "m³/s", "#f59e0b", True, "line")],
+                   ("flow", "流量", "m³/s", "#f59e0b", True, "line"),
+                   ("velocity", "流速", "m/s", "#22c55e", True, "line")],
         "干流控制站": [("stage", "水位", "m", "#38bdf8", False, "line"),
-                   ("flow", "流量", "m³/s", "#f59e0b", True, "line")],
+                   ("flow", "流量", "m³/s", "#f59e0b", True, "line"),
+                   ("velocity", "流速", "m/s", "#22c55e", True, "line")],
         "气象站": [("temp", "气温", "℃", "#f97316", False, "line"),
                 ("humidity", "湿度", "%", "#38bdf8", True, "line"),
                 ("wind", "风速", "m/s", "#22c55e", True, "line"),
                 ("pressure", "气压", "hPa", "#a78bfa", False, "line"),
-                ("visibility", "能见度", "km", "#f472b6", True, "line")],
+                ("visibility", "能见度", "km", "#f472b6", True, "line"),
+                ("radiation", "太阳辐射", "W/m²", "#fbbf24", True, "line"),
+                ("evap", "蒸发量", "mm/d", "#34d399", True, "line")],
     }
     cells = []
     for el, lab, unit, color, zero, kind in PLAN.get(s["type"], []):
@@ -1537,6 +1557,48 @@ def view_alarms(user, q):
     act = db.alerts(active_only=True)
     hist = db.alerts(limit=100)
     th = db.thresholds()
+    stat = db.alarm_stats(7)
+
+    LV_COL = {"蓝": "#3b82f6", "黄": "#eab308", "橙": "#f97316", "红": "#ef4444"}
+    lv_rows = ""
+    lv_max = max(list(stat["by_level"].values()) + [1])
+    for name in ("蓝", "黄", "橙", "红"):
+        cnt = stat["by_level"].get(name, 0)
+        pct = int(cnt / lv_max * 100)
+        lv_rows += (f'<div class="lvrow"><span class="lvtag" style="color:{LV_COL[name]}">'
+                    f'{name}色</span><span class="lvbar"><i style="width:{pct}%;'
+                    f'background:{LV_COL[name]}"></i></span><b>{cnt}</b></div>')
+    st_rows = "".join(
+        f'<tr><td class="mono">{a}</td><td style="text-align:left">{b or "—"}</td>'
+        f'<td>{c}</td></tr>' for a, b, c in stat["by_station"]) or \
+        '<tr><td colspan="3" class="empty">近 7 天无告警</td></tr>'
+
+    day_rows = ""
+    days = stat["by_day"] or []
+    dmax = max([d[1] for d in days] + [1])
+    for d, c in days:
+        day_rows += (f'<div class="daybar"><span>{d[5:]}</span>'
+                     f'<i style="height:{max(4, int(c / dmax * 54))}px"></i>'
+                     f'<b>{c}</b></div>')
+    if not day_rows:
+        day_rows = '<div class="empty">近 7 天无告警</div>'
+
+    stats_block = f"""<div class="split-stat">
+      <div class="panel"><h3>告警统计 <span class="r">近 {stat['days']} 天</span></h3>
+        <div class="cards" style="grid-template-columns:repeat(2,1fr);margin-bottom:14px">
+          <div class="card"><div class="k">告警总数</div><div class="v">{stat['total']}</div></div>
+          <div class="card"><div class="k">未解除</div>
+            <div class="v" style="color:{'#ef4444' if stat['active'] else '#22c55e'}">
+            {stat['active']}</div></div>
+        </div>
+        <div class="lvlbox">{lv_rows}</div>
+        <h3 style="margin-top:18px">按日分布</h3>
+        <div class="daybox">{day_rows}</div>
+      </div>
+      <div class="panel"><h3>告警最多的测站 <span class="r">TOP 10</span></h3>
+        <table><tr><th>站码</th><th>站名</th><th>次数</th></tr>{st_rows}</table>
+      </div>
+    </div>"""
 
     def rows(items, with_clear):
         out = ""
@@ -1585,6 +1647,7 @@ def view_alarms(user, q):
       <th>阈值</th><th>发生时间</th><th>解除时间</th><th>类型</th></tr>
       {rows(hist, True)}</table>
     </div>"""
+    body = stats_block + body
     return page("预警", body, user, "/alarms")
 
 
@@ -1978,6 +2041,7 @@ def _on_mqtt_state(kind, ok, msg):
 def bootstrap():
     db.init()
     db.init_users()
+    db.init_demo_alarms()
     db.init_wq_view()
     db.init_ext()
     csv_path = os.path.join(HERE, "stations.csv")

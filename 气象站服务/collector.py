@@ -84,6 +84,19 @@ def fake_value(station, element, t):
         return round(random.uniform(1.2, 3.2), 2)
     if element == "nh3n":
         return round(random.uniform(0.08, 0.45), 3)
+    if element == "velocity":
+        st = 0.9 + 0.35 * math.sin(2 * math.pi * (frac - 0.15))
+        return round(max(0.15, 0.55 * st + random.uniform(-0.06, 0.06)), 3)
+    if element == "rain_int":
+        r = random.choice([0, 0, 0, 0, 0.2, 0.4, 0.8, 1.6]) * random.random()
+        return round(r * 12, 1)                      # 5 min 雨量换算为 mm/h
+    if element == "radiation":
+        sun = max(0.0, math.sin(math.pi * (frac - 0.25) / 0.5))   # 白天 6:00—18:00
+        cloud = 1 - random.uniform(0, 0.35)
+        return round(950 * sun * cloud, 1)
+    if element == "evap":
+        sun = max(0.0, math.sin(math.pi * (frac - 0.25) / 0.5))
+        return round(max(0.0, 0.9 * sun + random.uniform(-0.15, 0.15)), 2)
     return 0.0
 
 
