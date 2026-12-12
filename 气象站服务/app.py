@@ -2041,12 +2041,12 @@ def _on_mqtt_state(kind, ok, msg):
 def bootstrap():
     db.init()
     db.init_users()
-    db.init_demo_alarms()
     db.init_wq_view()
     db.init_ext()
     csv_path = os.path.join(HERE, "stations.csv")
     if os.path.exists(csv_path):
         db.seed(csv_path, days=1)
+    db.init_demo_alarms()
     dropped = db.purge_old()
     if dropped:
         db.log("clean", f"启动清理：删除 {dropped} 条 24 小时以前的观测")

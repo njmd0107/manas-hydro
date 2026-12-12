@@ -660,6 +660,9 @@ def init_demo_alarms():
     sts = [dict(r) for r in con.execute(
         "SELECT code, name, type FROM station WHERE type IN "
         "('支流流量站','干流控制站','水位站','雨量站')")]
+    if not sts:                       # 测站尚未导入（全新数据库）时跳过
+        con.close()
+        return 0
     th = {r["element"]: dict(r) for r in con.execute("SELECT * FROM threshold")}
     add = 0
     for i in range(16):
