@@ -178,3 +178,81 @@ def svg_bar(points, width=960, height=240, unit="mm"):
     out.append(f'<text x="{pad_l}" y="11" class="ax">时段雨量 {unit}</text>')
     out.append("</svg>")
     return "".join(out)
+
+
+def svg_forecast(hist, fc, unit="m", label="水位", width=960, height=340):
+    """实测过程线 + 预测过程线（虚线）+ 95% 置信带"""
+    if not hist and not fc:
+        return '<div class="empty">暂无可预报的数据</div>'
+    hist = _thin(hist, 70) if len(hist) > 70 else hist
+    pad_l, pad_r, pad_t, pad_b = 64, 20, 22, 42
+    iw, ih = width - pad_l - pad_r, height - pad_t - pad_b
+
+    pts = [(t, v) for t, v in hist] + [(t, v) for t, v, _, _ in fc]
+    tmin = min(_parse(t) for t, _ in pts)
+    tmax = max(_parse(t) for t, _ in pts)
+    span = max(60, (tmax - tmin).total_seconds() / 60)
+    lo = min([v for _, v in hist] + [l for _, _, l, _ in fc])
+    hi = max([v for _, v in hist] + [h for _, _, _, h in fc])
+    rng = max(0.2, hi - lo)
+    bot = max(0.0, lo - rng * 0.18)
+    top = hi + rng * 0.18
+
+    def X(dt): return pad_l + iw * ((dt - tmin).total_seconds() / 60) / span
+    def Y(v): return pad_t + ih * (1 - (v - bot) / max(1e-9, top - bot))
+
+    out = [f'<svg viewBox="0 0 {width} {height}" class="chart" '
+           f'preserveAspectRatio="xMidYMid meet" role="img">',
+           '<defs><linearGradient id="fcband" x1="0" y1="0" x2="0" y2="1">'
+           '<stop offset="0%" stop-color="#a78bfa" stop-opacity=".28"/>'
+           '<stop offset="100%" stop-color="#a78bfa" stop-opacity=".10"/>'
+           '</linearGradient></defs>']
+
+    for i in range(5):
+        v = bot + (top - bot) * i / 4
+        y = Y(v)
+        out.append(f'<line x1="{pad_l}" y1="{y:.1f}" x2="{pad_l+iw}" y2="{y:.1f}" '
+                   f'stroke="#1e3a5f" stroke-width="1" stroke-dasharray="2 5" opacity=".8"/>')
+        out.append(f'<text x="{pad_l-10}" y="{y+4:.1f}" class="ax" text-anchor="end">'
+                   f'{v:.2f}</text>')
+
+    if fc:
+        band = " ".join(f"{X(_parse(t)):.1f},{Y(h):.1f}" for t, _, _, h in fc)
+        band += " " + " ".join(f"{X(_parse(t)):.1f},{Y(l):.1f}" for t, _, l, _ in reversed(fc))
+        out.append(f'<polygon points="{band}" fill="url(#fcband)" stroke="none"/>')
+
+        x0 = X(_parse(fc[0][0]))
+        out.append(f'<line x1="{x0:.1f}" y1="{pad_t}" x2="{x0:.1f}" y2="{pad_t+ih}" '
+                   f'stroke="#a78bfa" stroke-width="1" stroke-dasharray="4 4" opacity=".55"/>')
+        out.append(f'<text x="{x0+6:.1f}" y="{pad_t+12}" class="ax" fill="#a78bfa">预报起点</text>')
+
+    if hist:
+        d = " ".join(("M" if i == 0 else "L") + f"{X(_parse(t)):.1f},{Y(v):.1f}"
+                     for i, (t, v) in enumerate(hist))
+        out.append(f'<path d="{d}" fill="none" stroke="#38bdf8" stroke-width="2.2" '
+                   f'stroke-linejoin="round" stroke-linecap="round"/>')
+
+    if fc:
+        d = " ".join(("M" if i == 0 else "L") + f"{X(_parse(t)):.1f},{Y(v):.1f}"
+                     for i, (t, v, _, _) in enumerate(fc))
+        out.append(f'<path d="{d}" fill="none" stroke="#a78bfa" stroke-width="2.2" '
+                   f'stroke-dasharray="7 5" stroke-linejoin="round"/>')
+        pt, pv, _, _ = max(fc, key=lambda x: x[1])
+        out.append(f'<circle cx="{X(_parse(pt)):.1f}" cy="{Y(pv):.1f}" r="4" fill="#a78bfa" '
+                   f'stroke="#04080f" stroke-width="1.4"/>')
+        out.append(f'<text x="{X(_parse(pt)):.1f}" y="{Y(pv)-10:.1f}" class="ax" '
+                   f'text-anchor="middle" fill="#c4b5fd">峰值 {pv:.2f}{unit}</text>')
+
+    out.append(f'<line x1="{pad_l}" y1="{pad_t+ih}" x2="{pad_l+iw}" y2="{pad_t+ih}" '
+               f'stroke="#2b4165" stroke-width="1"/>')
+    for i in range(7):
+        dt = tmin + (tmax - tmin) * (i / 6)
+        x = X(dt)
+        out.append(f'<text x="{x:.1f}" y="{height-14}" class="ax" text-anchor="middle">'
+                   f'{_fmt(dt, span/60)}</text>')
+
+    out.append(f'<text x="{pad_l}" y="15" class="ax">{label} / {unit}　'
+               f'<tspan fill="#38bdf8">—— 实测</tspan>　'
+               f'<tspan fill="#a78bfa">┄┄ 预报</tspan></text>')
+    out.append("</svg>")
+    return "".join(out)

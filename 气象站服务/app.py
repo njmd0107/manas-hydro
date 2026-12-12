@@ -14,6 +14,7 @@ import charts
 import collector as C
 import realtime as RT
 import mqtt_client as MQ
+import forecast as FC
 
 HOST = os.environ.get("HOST", "0.0.0.0")
 PORT = int(os.environ.get("PORT", "8000"))
@@ -21,7 +22,7 @@ SITE = os.environ.get("SITE_NAME", "玛纳斯河流域水文自动测报系统")
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(HERE, "static")
 
-USERS = {"mns": "mns123"}
+USERS = {}  # 账号已迁移至数据库 users 表
 SESSIONS = {}
 
 STATUS_COLOR = {"online": "#22c55e", "offline": "#eab308", "alarm": "#ef4444"}
@@ -154,13 +155,13 @@ a:hover{color:var(--cyan)}
 }
 @keyframes blip{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
 .top h1{
-  margin:0;font-size:16.5px;font-weight:600;letter-spacing:.5px;
+  margin:0;font-size:22px;font-weight:600;letter-spacing:.6px;
   background:linear-gradient(92deg,#eaf6ff,#7dd3fc 60%,#c4b5fd);
   -webkit-background-clip:text;background-clip:text;color:transparent;
   display:flex;align-items:center;gap:10px;
 }
 .top h1::before{
-  content:"";width:4px;height:17px;border-radius:2px;
+  content:"";width:4px;height:23px;border-radius:2px;
   background:linear-gradient(180deg,var(--cyan),var(--violet));
   box-shadow:0 0 12px rgba(34,211,238,.7);
 }
@@ -254,8 +255,13 @@ th,td{padding:9px 11px;text-align:center;border-bottom:1px solid rgba(56,189,248
 th{
   color:var(--dim);font-weight:500;font-size:12px;letter-spacing:.5px;text-transform:none;
   background:rgba(56,189,248,.05);position:sticky;top:0;z-index:2;
-  border-bottom:1px solid var(--line);
+  border-bottom:1px solid transparent;
+  background-image:linear-gradient(rgba(56,189,248,.05),rgba(56,189,248,.05)),
+    linear-gradient(90deg,transparent,rgba(34,211,238,.55),transparent);
+  background-size:100% 100%, 100% 1px;background-position:0 0, 0 100%;
+  background-repeat:no-repeat;
 }
+.card .v,.st-v,td.mono,.mono{font-variant-numeric:tabular-nums}
 tbody tr{transition:.15s}
 tbody tr:hover td{background:rgba(34,211,238,.09)}
 tbody tr:hover td:first-child{box-shadow:inset 2px 0 0 var(--cyan)}
@@ -321,6 +327,10 @@ select:focus,input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,2
 .st-item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
   background:linear-gradient(180deg,var(--cyan),transparent)}
 .st-k{display:block;color:var(--dim2);font-size:11.5px;letter-spacing:.3px;margin-bottom:3px}
+.st-k::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;
+  background:var(--cyan);margin-right:5px;vertical-align:middle;
+  box-shadow:0 0 6px var(--cyan);animation:led 2.2s ease-in-out infinite}
+@keyframes led{0%,100%{opacity:1}50%{opacity:.25}}
 .st-v{font-family:var(--mono);font-size:20px;font-weight:600;letter-spacing:.5px;
   display:block;line-height:1.15;text-shadow:0 0 16px currentColor}
 .st-v i{font-style:normal;font-size:11.5px;color:var(--dim2);opacity:.85;margin-left:1px}
@@ -356,6 +366,13 @@ select:focus,input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,2
   .cards-col .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 }
 .chart{width:100%;height:auto;max-height:400px;display:block;overflow:visible}
+.qform{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.qform input[type=text],.qform select{min-width:150px;padding:9px 11px;font-size:13px}
+.qform button{padding:9px 18px}
+.ghost-link{color:var(--dim2);font-size:12.5px;padding:8px 10px}
+.ghost-link:hover{color:var(--cyan)}
+.tblwrap{max-height:340px;overflow:auto;border-radius:10px}
+.tblwrap table{font-size:12.5px}
 .chartgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .chart-cell{background:rgba(8,16,28,.5);border:1px solid rgba(56,189,248,.12);
   border-radius:10px;padding:10px 12px 4px}
@@ -369,6 +386,31 @@ select:focus,input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,2
 
 /* ---------------- 地图 */
 .mapbox{position:relative}
+.st-dot{animation:ping 3.4s ease-out infinite}
+@keyframes ping{
+  0%   {stroke-width:2px; stroke-opacity:.95}
+  55%  {stroke-width:9px; stroke-opacity:.22}
+  100% {stroke-width:13px; stroke-opacity:0}
+}
+.st-alarm{animation:pingFast 1.6s ease-out infinite}
+@keyframes pingFast{
+  0%   {stroke-width:2px; stroke-opacity:1}
+  60%  {stroke-width:12px; stroke-opacity:.25}
+  100% {stroke-width:16px; stroke-opacity:0}
+}
+.map::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:401;
+  background:radial-gradient(circle at 50% 48%, transparent 58%, rgba(2,6,12,.5) 100%);
+  box-shadow:inset 0 0 70px rgba(0,0,0,.45)}
+.map::before{content:"";position:absolute;inset:10px;pointer-events:none;z-index:402;opacity:.55;
+  background:
+    linear-gradient(#22d3ee,#22d3ee) left top/20px 1px no-repeat,
+    linear-gradient(#22d3ee,#22d3ee) left top/1px 20px no-repeat,
+    linear-gradient(#22d3ee,#22d3ee) right top/20px 1px no-repeat,
+    linear-gradient(#22d3ee,#22d3ee) right top/1px 20px no-repeat,
+    linear-gradient(#22d3ee,#22d3ee) left bottom/20px 1px no-repeat,
+    linear-gradient(#22d3ee,#22d3ee) left bottom/1px 20px no-repeat,
+    linear-gradient(#22d3ee,#22d3ee) right bottom/20px 1px no-repeat,
+    linear-gradient(#22d3ee,#22d3ee) right bottom/1px 20px no-repeat}
 .map{position:relative;width:100%;height:auto;aspect-ratio:16/10;
   border-radius:14px;overflow:hidden;background:#050b14;
   border:1px solid var(--line);box-shadow:0 10px 34px rgba(0,0,0,.55)}
@@ -416,6 +458,64 @@ select:focus,input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,2
 .sensor .p{margin-left:auto;color:var(--dim2);font-size:12px}
 
 /* ---------------- 登录页 */
+.login-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;
+  max-width:1280px;margin:0 auto;padding:0 20px;
+  min-height:calc(100vh - 150px)}
+.login-side{padding:8px 6px}
+.ls-badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:2px;
+  color:var(--cyan);border:1px solid rgba(34,211,238,.35);border-radius:20px;
+  padding:4px 12px;margin-bottom:20px;background:rgba(34,211,238,.06)}
+.login-side h1{margin:0 0 18px;font-size:42px;line-height:1.3;font-weight:600;
+  letter-spacing:.5px;background:linear-gradient(100deg,#f2fbff,#7dd3fc 55%,#c4b5fd);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.ls-desc{color:var(--dim);font-size:14.5px;line-height:2;margin:0 0 28px;max-width:480px}
+.ls-feats{display:flex;flex-direction:column;gap:13px;max-width:480px}
+.feat{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(160deg,
+  rgba(12,24,40,.72),rgba(8,16,28,.42));border:1px solid var(--line);border-radius:11px;
+  padding:12px 14px;transition:.18s}
+.feat:hover{border-color:var(--line2);transform:translateX(3px)}
+.feat .fi{width:32px;height:32px;flex:none;border-radius:9px;display:flex;align-items:center;
+  justify-content:center;background:rgba(34,211,238,.08);border:1px solid rgba(56,189,248,.2)}
+.feat b{display:block;font-size:14.5px;color:#e8f2ff;margin-bottom:2px;letter-spacing:.3px}
+.feat span{color:var(--dim2);font-size:12.8px;line-height:1.65}
+.ls-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.ls-chips span{font-family:var(--mono);font-size:11px;color:var(--dim);
+  border:1px solid var(--line);border-radius:6px;padding:3px 9px;background:rgba(56,189,248,.05)}
+.ls-wave{width:100%;max-width:460px;height:60px;margin-top:18px;opacity:.9;
+  animation:waveFloat 7s ease-in-out infinite alternate}
+@keyframes waveFloat{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
+
+.login-card{position:relative;background:rgba(9,18,32,.93);border:1px solid var(--line2);
+  border-radius:18px;padding:46px 44px;box-shadow:0 30px 80px rgba(0,0,0,.7),
+  0 0 80px rgba(34,211,238,.08);width:100%;max-width:520px;justify-self:center}
+.login-card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;
+  border-radius:16px 16px 0 0;
+  background:linear-gradient(90deg,transparent,var(--cyan),var(--violet),transparent)}
+.lc-head{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.lc-logo{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;
+  justify-content:center;background:rgba(34,211,238,.1);
+  border:1px solid rgba(34,211,238,.3);box-shadow:0 0 22px rgba(34,211,238,.18)}
+.lc-head h2{margin:0;font-size:23px;letter-spacing:.6px;color:#eaf6ff}
+.lc-head .sub{color:var(--dim2);font-size:13px;margin-top:4px}
+.login-card label{display:block;color:var(--dim);font-size:13.5px;margin:20px 0 8px}
+.field{display:flex;align-items:center;gap:10px;background:rgba(4,10,20,.9);
+  border:1px solid var(--line);border-radius:11px;padding:0 14px;transition:.18s}
+.field:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.12)}
+.field svg{flex:none}
+.field input{flex:1;background:transparent;border:none;outline:none;color:var(--txt);
+  font-size:15px;padding:14px 0}
+.lc-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;
+  margin-top:24px;padding-top:16px;border-top:1px solid rgba(56,189,248,.12);
+  color:var(--dim2);font-size:12.5px;flex-wrap:wrap}
+.lc-foot b{color:var(--cyan);font-family:var(--mono)}
+.lc-sec{display:inline-flex;align-items:center;gap:4px;color:#7ee0a6}
+@media(max-width:980px){
+  .login-wrap{grid-template-columns:1fr;gap:26px;min-height:0;padding-top:4vh}
+  .login-card{max-width:none;padding:32px 26px}
+  .login-side h1{font-size:30px}
+  .ls-desc{font-size:13px}
+  .ls-feats{max-width:none}
+}
 .login{max-width:380px;margin:11vh auto;background:rgba(9,18,32,.9);
   border:1px solid var(--line2);border-radius:16px;padding:34px 30px;position:relative;
   box-shadow:0 24px 70px rgba(0,0,0,.7),0 0 60px rgba(34,211,238,.08)}
@@ -425,6 +525,8 @@ select:focus,input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,2
   background:linear-gradient(92deg,#eaf6ff,#7dd3fc);-webkit-background-clip:text;
   background-clip:text;color:transparent}
 .login .sub{color:var(--dim);font-size:12.5px;margin-bottom:20px}
+.login-card form button[type=submit]{width:100%;padding:14px;font-size:15px;
+  margin-top:12px;letter-spacing:3px;font-weight:600}
 .login input{width:100%;margin-bottom:12px;padding:11px 13px;font-size:14px}
 .login button{width:100%;padding:11px;font-size:14px;margin-top:4px}
 .login .hint{margin-top:14px;text-align:center}
@@ -473,7 +575,7 @@ select:focus,input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,2
 @media(max-width:900px){
   .wrap{padding:16px 14px 36px}
   .top{padding:11px 14px}
-  .top h1{font-size:14.5px}
+  .top h1{font-size:17px}
   .nav a{padding:6px 10px;font-size:12.5px}
   .grid2{grid-template-columns:1fr}
   .card .v{font-size:23px}
@@ -661,9 +763,16 @@ MAP_HTML = r"""
   var E = window.__EXT || {}, ST = window.__ST || [];
   var b = [[E.lat_min, E.lon_min], [E.lat_max, E.lon_max]];
 
+  /* 最小缩放级：让左下角比例尺在整个缩到最小时正好显示 10 km。
+     Leaflet 比例尺默认宽 100 px，所以目标分辨率 = 10000 m / 100 px = 100 m/px。 */
+  var BAR_PX = 100, BAR_M = 10000;
+  var _lat = (E.lat_min + E.lat_max) / 2;
+  var _r0 = 156543.03392 * Math.cos(_lat * Math.PI / 180);   // 该纬度 zoom0 分辨率
+  var MIN_Z = Math.max(2, Math.round(Math.log(_r0 / (BAR_M / BAR_PX)) / Math.LN2));
+
   var map = L.map(el, {
     center: [(E.lat_min + E.lat_max) / 2, (E.lon_min + E.lon_max) / 2],
-    zoom: 10, minZoom: 2, maxZoom: 17,
+    zoom: MIN_Z, minZoom: MIN_Z, maxZoom: 17,
     zoomControl: true, scrollWheelZoom: true, worldCopyJump: true
   });
 
@@ -710,7 +819,8 @@ MAP_HTML = r"""
   // ---- 测站
   ST.forEach(function(s){
     var m = L.circleMarker([s.lat, s.lon], {
-      radius: 6, color:'#0a1120', weight:1.6, fillColor:s.col, fillOpacity:1
+      radius: 6, color: s.col, weight: 2, fillColor: s.col, fillOpacity: .95,
+      className: 'st-dot' + (s.s === '告警' ? ' st-alarm' : '')
     });
     m.bindTooltip('<b>'+s.c+'</b> '+s.n+'<br>'+s.s, {direction:'top', offset:[0,-6]});
     m.on('click', function(){
@@ -740,6 +850,7 @@ MAP_HTML = r"""
   ).addTo(map);
 
   map.fitBounds(b, {padding: [12, 12]});
+  if (map.getZoom() < MIN_Z) map.setZoom(MIN_Z);
 })();
 </script>
 """
@@ -864,12 +975,229 @@ def view_users(user, q):
     return page("用户管理", body, user, "/users")
 
 
+
+def view_query(user, q):
+    """查询系统：站点检索 + 观测数据组合查询"""
+    g = lambda k, d="": (q.get(k) or [d])[0].strip()
+    kw, qtype, qstat, qel = g("kw"), g("type"), g("stat"), g("el")
+    code, el = g("code"), g("element")
+    t1 = g("t1") or (datetime.now() - timedelta(hours=24)).strftime("%Y-%m-%d %H:%M")
+    t2 = g("t2") or datetime.now().strftime("%Y-%m-%d %H:%M")
+
+    sts = db.stations()
+    act = active_alarm_codes()
+    for x in sts:
+        x["_st"] = station_status(x, act)
+
+    hits = []
+    for x in sts:
+        if kw and kw.lower() not in (x["code"] + x["name"] + x["type"]).lower():
+            continue
+        if qtype and x["type"] != qtype:
+            continue
+        if qstat and STATUS_TEXT[x["_st"]] != qstat:
+            continue
+        if qel and not any(r["element"] == qel for r in db.sensors(x["code"]) or []):
+            continue
+        hits.append(x)
+
+    tset = sorted({x["type"] for x in sts})
+    eset = sorted(db.ELEMENTS.items(), key=lambda kv: kv[1]["label"])
+
+    def opts(items, cur, blank):
+        out = f'<option value="">{blank}</option>'
+        for v, t in items:
+            sel = " selected" if v == cur else ""
+            out += f'<option value="{v}"{sel}>{t}</option>'
+        return out
+
+    th = ("<tr><th>站码</th><th>站名</th><th>类型</th><th>海拔/m</th>"
+          "<th>控制面积/km²</th><th>状态</th><th></th></tr>")
+    trs = ""
+    for x in hits:
+        c = STATUS_COLOR[x["_st"]]
+        trs += (f'<tr><td class="mono">{x["code"]}</td><td style="text-align:left">{x["name"]}</td>'
+                f'<td>{x["type"]}</td><td>{x["elev"]:.0f}</td>'
+                f'<td>{(f"{x[chr(99)+chr(116)+chr(114)+chr(108)+chr(95)+chr(107)+chr(109)+chr(50)]:.1f}"
+                     if x.get("ctrl_km2") else "—")}</td>'
+                f'<td><span class="tag" style="background:{c}22;color:{c}">'
+                f'{STATUS_TEXT[x["_st"]]}</span></td>'
+                f'<td><a class="ax" href="/station?code={x["code"]}">›</a></td></tr>')
+    if not trs:
+        trs = '<tr><td colspan="7" class="empty">没有匹配的测站</td></tr>'
+
+    # 观测数据查询
+    detail = ""
+    if code and el:
+        rows, st = db.query_obs(code, el, t1, t2, 200)
+        unit = db.ELEMENTS.get(el, {}).get("unit", "")
+        label = db.ELEMENTS.get(el, {}).get("label", el)
+        if st["n"]:
+            detail = f"""<div class="cards" style="margin:14px 0 12px">
+              <div class="card"><div class="k">记录数</div><div class="v">{st["n"]}</div></div>
+              <div class="card"><div class="k">最小值</div><div class="v">{st["min"]:.3f}
+                <span class="u">{unit}</span></div></div>
+              <div class="card"><div class="k">最大值</div><div class="v">{st["max"]:.3f}
+                <span class="u">{unit}</span></div></div>
+              <div class="card"><div class="k">平均值</div><div class="v">{st["avg"]:.3f}
+                <span class="u">{unit}</span></div></div></div>
+            <div class="tblwrap"><table>
+              <tr><th>时间</th><th>{label}</th><th>单位</th><th>质量</th><th>来源</th></tr>
+              {''.join(f'<tr><td class="mono">{r["ts"]}</td><td class="mono">{r["value"]:.3f}</td>'
+                       f'<td>{unit}</td><td>{r["quality"]}</td><td>{r["source"]}</td></tr>'
+                       for r in rows)}
+            </table></div>
+            <div class="hint" style="margin-top:8px">最多显示 200 条；完整数据可
+              <a href="/export?stations={code}&elements={el}&fmt=csv">导出 CSV</a> /
+              <a href="/export?stations={code}&elements={el}&fmt=xlsx">导出 Excel</a></div>"""
+        else:
+            detail = '<div class="empty">该时段没有数据</div>'
+
+    body = f"""<div class="head"><div class="head-main"><h2>查询系统</h2>
+      <div class="sub">站点检索与观测数据组合查询</div></div></div>
+
+    <div class="panel"><h3>站点检索 <span class="r">命中 {len(hits)} / {len(sts)} 个测站</span></h3>
+      <form method="get" action="/query" class="qform">
+        <input type="text" name="kw" value="{kw}" placeholder="站码或站名关键词">
+        <select name="type">{opts([(t, t) for t in tset], qtype, "全部类型")}</select>
+        <select name="stat">{opts([(k, k) for k in ("正常", "离线", "告警")], qstat, "全部状态")}</select>
+        <select name="el">{opts([(k, v["label"]) for k, v in eset], qel, "全部要素")}</select>
+        <button type="submit">检索</button>
+        <a class="ghost-link" href="/query">重置</a>
+      </form>
+      <div class="tblwrap" style="margin-top:12px"><table>{th}{trs}</table></div>
+    </div>
+
+    <div class="panel"><h3>观测数据查询 <span class="r">按站点、要素与时段统计</span></h3>
+      <form method="get" action="/query" class="qform">
+        <select name="code">{opts([(x["code"], x["code"] + " " + x["name"]) for x in sts], code, "选择测站")}</select>
+        <select name="element">{opts([(k, v["label"]) for k, v in eset], el, "选择要素")}</select>
+        <input type="text" name="t1" value="{t1}" placeholder="起始 2026-12-10 00:00">
+        <input type="text" name="t2" value="{t2}" placeholder="结束 2026-12-10 23:59">
+        <button type="submit">查询</button>
+      </form>
+      {detail or '<div class="empty">请选择测站、要素与时间范围后查询</div>'}
+    </div>"""
+    return page("查询系统", body, user, "/query")
+
+
+
+def view_forecast(user, q):
+    """洪水预报：AR2 + 降雨修正，输出未来 6 小时水位过程"""
+    g = lambda k, d="": (q.get(k) or [d])[0].strip()
+    sts = [x for x in db.stations() if x["type"] in ("支流流量站", "干流控制站", "水位站")]
+    code = g("code") or (sts[0]["code"] if sts else "")
+    horizon = int(g("h") or "6")
+    steps = max(12, min(144, horizon * 12))
+
+    st = db.station(code) if code else None
+    if not st:
+        return page("洪水预报", '<div class="panel">测站不存在</div>', user, "/forecast")
+
+    hist = [(r["ts"], r["value"]) for r in (db.series(code, "stage", 24) or [])]
+    rain = [(r["ts"], r["value"]) for r in (db.series(code, "rain", 24) or [])]
+    rmap = dict(rain)
+    hist = [(t, v) for t, v in hist if v is not None]
+
+    model = FC.fit(hist, [(t, rmap.get(t, 0.0)) for t, _ in hist]) if len(hist) > 30 else None
+    fc = FC.predict(model, hist[-3:], [rmap.get(t, 0.0) for t, _ in hist[-3:]],
+                    steps=steps) if model else None
+    summ = FC.summary(hist, fc) if fc else {}
+
+    if not model:
+        return page("洪水预报", f"""<div class="head"><div class="head-main">
+          <h2>洪水预报</h2><div class="sub">{st['name']}</div></div></div>
+          <div class="panel"><div class="empty">该站水位数据不足（需 30 条以上），暂无法建立预报模型</div></div>""",
+          user, "/forecast")
+
+    # 按预测峰值对的四级阈值做预警预判
+    lv, lc = "未达预警", "#22c55e"
+    if summ:
+        th = (db.thresholds() or {}).get("stage")
+        peak = summ.get("peak", 0)
+        if th:
+            for name, key, color in (("红色", "red", "#ef4444"), ("橙色", "orange", "#f97316"),
+                                     ("黄色", "yellow", "#eab308"), ("蓝色", "blue", "#3b82f6")):
+                if peak >= (th.get(key) or 1e9):
+                    lv, lc = name + "预警", color
+                    break
+
+    opts = "".join(
+        f'<option value="{x["code"]}"{" selected" if x["code"] == code else ""}>'
+        f'{x["code"]}　{x["name"]}</option>' for x in sts)
+    hopts = "".join(f'<option value="{h}"{" selected" if h == horizon else ""}>{h} 小时</option>'
+                    for h in (1, 3, 6, 12))
+
+    c, a1, a2, b = model["params"]
+    cards = f"""<div class="cards">
+      <div class="card"><div class="k">当前水位</div><div class="v">{summ.get('h0', 0):.2f}
+        <span class="u">m</span></div></div>
+      <div class="card"><div class="k">{horizon} 小时预测</div>
+        <div class="v">{summ.get('end', 0):.2f}<span class="u">m</span></div>
+        <div class="s" style="color:#a78bfa">{summ.get('trend', '—')}</div></div>
+      <div class="card"><div class="k">预测峰值</div>
+        <div class="v">{summ.get('peak', 0):.2f}<span class="u">m</span></div>
+        <div class="s">{summ.get('peak_ts', '')}</div></div>
+      <div class="card"><div class="k">预警预判</div>
+        <div class="v" style="font-size:19px;color:{lc}">{lv}</div>
+        <div class="s">按预测峰值判定</div></div>
+    </div>"""
+
+    picks = []
+    for hh in (1, 3, 6, 12):
+        idx = min(len(fc) - 1, hh * 12 - 1)
+        t, v, lo_, hi_ = fc[idx]
+        picks.append(f"<tr><td>{hh} 小时</td><td class='mono'>{t}</td>"
+                     f"<td class='mono'>{v:.3f} m</td>"
+                     f"<td class='mono'>{lo_:.2f} ~ {hi_:.2f} m</td></tr>")
+
+    info = (f"模型参数　c={c:.4f}　a₁={a1:.4f}　a₂={a2:.4f}　b={b:.5f}"
+            f"　｜　拟合 R²={model['r2']:.4f}　RMSE={model['rmse']:.4f} m"
+            f"　｜　样本 {model['n']} 条")
+
+    body = f"""<div class="head"><div class="head-main"><h2>洪水预报</h2>
+      <div class="sub">{st['name']}　{st['type']}　自回归 + 降雨修正模型　未来 {horizon} 小时</div></div></div>
+
+    <div class="panel"><h3>预报设置</h3>
+      <form method="get" action="/forecast" class="qform">
+        <select name="code">{opts}</select>
+        <select name="h">{hopts}</select>
+        <button type="submit">重新预报</button>
+      </form>
+    </div>
+
+    {cards}
+
+    <div class="panel"><h3>水位过程与预测 <span class="r">实测 24 小时 + 预测 {horizon} 小时</span></h3>
+      {charts.svg_forecast(hist[-72:], fc, unit='m', label='水位')}
+      <div class="hint" style="margin-top:8px">实线为实测，紫色虚线为预报，阴影为 95% 置信区间</div>
+    </div>
+
+    <div class="panel"><h3>分时段预测值</h3>
+      <table><tr><th>预报时效</th><th>时刻</th><th>预测水位</th><th>95% 置信区间</th></tr>
+      {''.join(picks)}</table>
+      <div class="hint" style="margin-top:10px">{info}</div>
+    </div>
+
+    <div class="panel"><h3>模型说明</h3>
+      <p class="mtext">采用一阶自回归扩展模型（AR(2) + 降雨项）：
+      <b>H(t) = c + a₁·H(t−1) + a₂·H(t−2) + b·R(t−1)</b>，其中 H 为水位、R 为面雨量。
+      参数由最近 24 小时序列最小二乘拟合，向前递推得到未来水位过程；
+      置信区间按残差标准差随时间放大（σ√(n/24)）。</p>
+      <p class="mtext">未观测降雨按“当前雨强持续 1 小时后转无雨”假定，因此长期预报仅供参考；
+      若接入天气预报接口，可把预报雨量代入 R 项进一步提高精度。</p>
+    </div>"""
+    return page("洪水预报", body, user, "/forecast")
+
+
 def page(title, body, user="", active=""):
     nav = ""
     if user:
         items = [("/", "态势总览"), ("/analysis", "数据分析"),
-                 ("/alarms", "预警"), ("/collector", "采集传输"),
-                 ("/mqtt", "MQTT 接入"), ("/users", "用户管理")]
+                 ("/alarms", "预警"), ("/forecast", "洪水预报"),
+                 ("/collector", "采集传输"),
+                 ("/mqtt", "MQTT 接入"), ("/query", "查询系统"),
+                 ("/users", "用户管理")]
         nav = '<div class="nav">' + "".join(
             f'<a href="{u}" class="{"on" if u == active else ""}">{t}</a>' for u, t in items)
         nav += f'<a href="/logout">退出（{user}）</a></div>'
@@ -1309,18 +1637,99 @@ def view_collector(user):
 
 # ---------------------------------------------------------------- 登录
 def view_login(err=""):
+    """登录页：左侧品牌与功能介绍，右侧登录表单。
+    不查询数据库、不展示任何监测数据与统计数字。"""
     return page("登录", f"""
-    <div class="login panel">
-      <h2 style="font-size:16px">登录</h2>
-      {f'<div class="err">{err}</div>' if err else ''}
-      <form method="post" action="/login">
-        <label>用户名</label><input name="u" autofocus>
-        <label>密码</label><input name="p" type="password">
-        <button type="submit" style="width:100%">登 录</button>
-      </form>
-      <div style="color:#7f93ad;font-size:12.5px;margin-top:12px">
-        演示账号：mns / mns123</div>
-    </div>""")
+    <div class="login-wrap">
+      <div class="login-side">
+        <div class="ls-badge">HYDRO TELEMETRY SYSTEM</div>
+        <h1>玛纳斯河流域<br>水文自动测报系统</h1>
+        <p class="ls-desc">面向山区流域的水情自动监测平台，实现雨量、水位、流量、
+          水质与气象要素的自动采集、实时传输、规范存储与可视化展示。</p>
+
+        <div class="ls-feats">
+          <div class="feat">
+            <span class="fi">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                   stroke="#22d3ee" stroke-width="2"><path d="M3 17l5-6 4 3 4-6 5 5"/>
+                   <path d="M3 21h18" opacity=".5"/></svg>
+            </span>
+            <div><b>实时监测</b><span>雨量、水位、流量、水质与气象要素连续采集</span></div>
+          </div>
+          <div class="feat">
+            <span class="fi">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                   stroke="#f59e0b" stroke-width="2"><path d="M12 3l9 16H3z"/>
+                   <path d="M12 9v4M12 16h.01"/></svg>
+            </span>
+            <div><b>分级预警</b><span>蓝、黄、橙、红四级阈值，超限自动告警</span></div>
+          </div>
+          <div class="feat">
+            <span class="fi">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                   stroke="#a78bfa" stroke-width="2"><ellipse cx="12" cy="6" rx="8" ry="3"/>
+                   <path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+            </span>
+            <div><b>数据管理</b><span>三级质控、按站点与时段的检索与导出</span></div>
+          </div>
+        </div>
+
+        <div class="ls-chips">
+          <span>Modbus RTU</span><span>MQTT 3.1.1</span>
+          <span>SQLite</span><span>Leaflet</span>
+        </div>
+
+        <svg class="ls-wave" viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,52 C90,22 150,74 240,48 C330,22 390,70 480,44 C540,28 570,44 600,38"
+                fill="none" stroke="rgba(34,211,238,.45)" stroke-width="1.4"/>
+          <path d="M0,66 C110,40 170,86 260,62 C350,38 410,80 500,58 C545,47 575,56 600,52"
+                fill="none" stroke="rgba(167,139,250,.35)" stroke-width="1.2"/>
+          <path d="M0,78 C100,60 180,94 270,74 C360,54 430,88 520,70 C560,62 585,66 600,64"
+                fill="none" stroke="rgba(56,189,248,.22)" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <div class="login-card">
+        <div class="lc-head">
+          <div class="lc-logo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                 stroke="#22d3ee" stroke-width="2" stroke-linecap="round">
+              <path d="M12 3c3.5 4 6 7.2 6 10a6 6 0 0 1-12 0c0-2.8 2.5-6 6-10z"/>
+              <path d="M9 13.5a3 3 0 0 0 6 0" opacity=".6"/>
+            </svg>
+          </div>
+          <div>
+            <h2>系统登录</h2>
+            <div class="sub">请使用分配的账号进入监测平台</div>
+          </div>
+        </div>
+        {f'<div class="err">{err}</div>' if err else ''}
+        <form method="post" action="/login">
+          <label>用户名</label>
+          <div class="field">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5d7791"
+                 stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+            <input name="u" autofocus autocomplete="username" placeholder="请输入登录名">
+          </div>
+          <label>密码</label>
+          <div class="field">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5d7791"
+                 stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/>
+                 <path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <input name="p" type="password" autocomplete="current-password" placeholder="请输入密码">
+          </div>
+          <button type="submit">登 录</button>
+        </form>
+        <div class="lc-foot">
+          <span>忘记密码请联系系统管理员</span>
+          <span class="lc-sec">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22c55e"
+                 stroke-width="2"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg>
+            加密传输
+          </span>
+        </div>
+      </div>
+    </div>""", active="")
 
 
 # ---------------------------------------------------------------- 服务
@@ -1393,6 +1802,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._html(view_collector(user))
         if path == "/mqtt":
             return self._html(view_mqtt(user))
+        if path == "/forecast":
+            return self._html(view_forecast(user, q))
+        if path == "/query":
+            return self._html(view_query(user, q))
         if path == "/users":
             return self._html(view_users(user, q))
         if path == "/api/station":

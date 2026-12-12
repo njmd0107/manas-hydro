@@ -25,7 +25,7 @@ cp .env.example .env      # 填入自己的 MQTT / 天气 API 参数（可留空
 docker compose up -d
 ```
 
-浏览器打开 <http://localhost:8000>，默认账号 `mns` / `mns123`（登录后可在“用户管理”中修改）。
+浏览器打开 <http://localhost:8000>，默认账号 `MNSsystem` / `MNS123`（登录后可在“用户管理”中修改）。
 
 也可以用 Python 直接运行，不需要 Docker：
 

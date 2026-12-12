@@ -5,7 +5,7 @@
 
 - 技术栈：Python 3.12 标准库 + SQLite，**零第三方依赖**，镜像约 60 MB
 - 启动：`docker compose up -d --build`，访问 <http://localhost:8000>
-- 账号：`mns / mns123`
+- 账号：`MNSsystem / MNS123`
 
 ---
 

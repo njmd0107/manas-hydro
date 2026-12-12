@@ -288,7 +288,7 @@ def init_users():
         import os as _os
         salt = _os.urandom(16).hex()
         con.execute("INSERT INTO users VALUES(?,?,?,?,?,?,?,?)",
-                    ("mns", _hash("mns123", salt), salt, "系统管理员", "admin", 1,
+                    ("MNSsystem", _hash("MNS123", salt), salt, "系统管理员", "admin", 1,
                      now_str(), None))
     con.commit()
     con.close()
@@ -608,6 +608,30 @@ def latest(code=None, element=None):
     rows = [dict(r) for r in con.execute(q, args)]
     con.close()
     return rows
+
+
+def query_obs(code=None, element=None, t1=None, t2=None, limit=300):
+    """组合条件查询观测数据，返回 (明细, 统计)"""
+    where = ["1=1"]
+    args = []
+    if code:
+        where.append("station_code=?"); args.append(code)
+    if element:
+        where.append("element=?"); args.append(element)
+    if t1:
+        where.append("ts>=?"); args.append(t1)
+    if t2:
+        where.append("ts<=?"); args.append(t2)
+    w = " AND ".join(where)
+    con = connect()
+    st = con.execute(f"SELECT COUNT(*), MIN(value), MAX(value), AVG(value) FROM obs WHERE {w}",
+                     args).fetchone()
+    rows = [dict(r) for r in con.execute(
+        f"SELECT station_code, ts, element, value, quality, source FROM obs "
+        f"WHERE {w} ORDER BY ts DESC LIMIT ?", args + [limit])]
+    con.close()
+    stats = {"n": st[0] or 0, "min": st[1], "max": st[2], "avg": st[3]}
+    return rows, stats
 
 
 def series(code, element, hours=24):

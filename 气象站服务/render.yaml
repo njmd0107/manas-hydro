@@ -1,0 +1,29 @@
+# Render 平台部署配置（免费版可用）
+# 用法：仓库连到 Render 后会自动识别这个文件
+services:
+  - type: web
+    name: manas-hydro
+    runtime: docker
+    plan: free
+    dockerfilePath: ./气象站服务/Dockerfile
+    dockerContext: ./气象站服务
+    envVars:
+      - key: SITE_NAME
+        value: 玛纳斯河流域水文自动测报系统
+      - key: TZ
+        value: Asia/Shanghai
+      - key: DB_PATH
+        value: /app/data/hydro.db
+      # 下列变量在 Render 后台填写，不要写进仓库
+      - key: MQTT_HOST
+        sync: false
+      - key: MQTT_PORT
+        sync: false
+      - key: MQTT_USER_RAIN
+        sync: false
+      - key: MQTT_PWD_RAIN
+        sync: false
+      - key: MQTT_USER_RUNOFF
+        sync: false
+      - key: MQTT_PWD_RUNOFF
+        sync: false
