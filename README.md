@@ -27,6 +27,8 @@ docker compose up -d
 
 浏览器打开 <http://localhost:8000>，默认账号 `MNSsystem` / `MNS123`（登录后可在“用户管理”中修改）。
 
+> **在线演示**：<http://43.136.45.139:8000>（已部署至腾讯云，账号同上）
+
 也可以用 Python 直接运行，不需要 Docker：
 
 ```bash
