@@ -1234,9 +1234,9 @@ def view_dashboard(user):
     rt = RT.status()
 
     n = len(sts)
-    online = sum(1 for s in sts if station_status(s, act) == "online")
+    online = sum(1 for s in sts if station_status(s, act) != "offline")
     rate = online / n * 100 if n else 0
-    stage_vals = [r["value"] for c, r in rec.items() if r["element"] == "stage"]
+    stage_vals = [r["value"] for r in db.latest(element="stage") or []]
     max_stage = max(stage_vals) if stage_vals else 0
 
     today = datetime.now().strftime("%Y-%m-%d")
