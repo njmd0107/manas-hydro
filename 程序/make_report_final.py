@@ -225,7 +225,16 @@ _r._r.append(_f1); _r._r.append(_it); _r._r.append(_f2)
 font(_r, SONG, TIMES, 10.5)
 
 # ---------------- 封面
-for _ in range(3):
+# 校徽 + 校名（学校模板图片，位于 报告书/图/ 下）
+_p = doc.add_paragraph(); _p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+_logo = os.path.join(FIG, "logo_xnd.png")
+_banner = os.path.join(FIG, "banner_xnd.png")
+if os.path.exists(_logo):
+    _p.add_run().add_picture(_logo, width=Cm(2.6))
+    _p.add_run("  ")
+if os.path.exists(_banner):
+    _p.add_run().add_picture(_banner, width=Cm(10.0))
+for _ in range(1):
     doc.add_paragraph()
 p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 font(p.add_run("水文自动测报系统课程设计"), HEI, TIMES, 32, bold=True)
