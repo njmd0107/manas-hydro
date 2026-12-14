@@ -1208,7 +1208,7 @@ def view_forecast(user, q):
 def page(title, body, user="", active=""):
     nav = ""
     if user:
-        items = [("/", "态势总览"), ("/analysis", "数据分析"),
+        items = [("/", "驾驶舱"), ("/analysis", "数据分析"),
                  ("/alarms", "预警"), ("/forecast", "洪水预报"),
                  ("/collector", "采集传输"),
                  ("/mqtt", "MQTT 接入"), ("/query", "查询系统"),
@@ -1378,7 +1378,7 @@ def view_dashboard(user):
     rows2 = rows
     body = f"""
     <div class="head">
-      <div class="head-main"><h2>态势总览</h2><div class="sub">{upd}</div>{badges}</div>
+      <div class="head-main"><h2>驾驶舱</h2><div class="sub">{upd}</div>{badges}</div>
       {statusbar}
     </div>
     <div class="split">
@@ -1393,7 +1393,7 @@ def view_dashboard(user):
       <span>环境数据：和风天气（联网） · 水文数据：采集器模拟（Modbus RTU）</span>
       <span>页面生成于 {datetime.now():%Y-%m-%d %H:%M:%S}</span>
     </div>"""
-    return page("态势总览", body, user, "/")
+    return page("驾驶舱", body, user, "/")
 
 
 # ---------------------------------------------------------------- 站点详情
