@@ -17,7 +17,7 @@ ELEMENTS = {
     "temp": dict(unit="℃", lo=-50, hi=50, maxjump=6, label="气温"),
     "humidity": dict(unit="%", lo=0, hi=100, maxjump=40, label="湿度"),
     "wind": dict(unit="m/s", lo=0, hi=60, maxjump=20, label="风速"),
-    "pressure": dict(unit="hPa", lo=600, hi=800, maxjump=12, label="气压"),
+    "pressure": dict(unit="hPa", lo=500, hi=1100, maxjump=12, label="气压"),
     "visibility": dict(unit="km", lo=0, hi=50, maxjump=25, label="能见度"),
     "wtemp": dict(unit="℃", lo=-5, hi=40, maxjump=8, label="水温"),
     "ph": dict(unit="", lo=5, hi=10, maxjump=1.2, label="pH"),

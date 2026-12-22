@@ -1210,7 +1210,7 @@ def page(title, body, user="", active=""):
     if user:
         items = [("/", "驾驶舱"), ("/analysis", "数据分析"),
                  ("/alarms", "预警"), ("/forecast", "洪水预报"),
-                 ("/collector", "采集传输"),
+                 ("/collector", "实时监控"),
                  ("/mqtt", "MQTT 接入"), ("/query", "查询系统"),
                  ("/users", "用户管理")]
         nav = '<div class="nav">' + "".join(
@@ -1661,6 +1661,8 @@ def view_collector(user):
     ncolor = "#22c55e" if st["online"] else "#ef4444"
 
     body = f"""
+    <div class="head"><div class="head-main"><h2>实时监控</h2>
+      <div class="sub">采集链路 · 网络状态 · 断点续传 · 系统日志</div></div></div>
     <div class="cards">
       <div class="card"><div class="k">网络状态</div>
         <div class="v" style="color:{ncolor};font-size:20px">{net}</div></div>
@@ -1695,7 +1697,7 @@ def view_collector(user):
       已存在的记录不会重复写入。<br>
       每次采集都会生成一帧 Modbus RTU 报文，服务端按 CRC16 校验后解析，校验失败的数据丢弃并记录日志。
     </div>"""
-    return page("采集传输", body, user, "/collector")
+    return page("实时监控", body, user, "/collector")
 
 
 # ---------------------------------------------------------------- 登录
